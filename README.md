@@ -4,4 +4,4 @@
 
 仅包含预设示例与展示界面，不包含 Skill 规则、系统提示词、模型或业务接口。
 
-Skill made by Hana · 使用请联系 heejju0103@126.com
+Skill made by heejju · 使用请联系 heejju0103@126.com
