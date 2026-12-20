@@ -30,7 +30,7 @@
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    
+    /* The middle reference frame runs from black to cool charcoal at lower left. */
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -1;
       background:
@@ -124,6 +124,7 @@
     .promo-results tbody th { border-top: 1px solid var(--line-soft); background: transparent; }
     .promo-results tr[aria-current="true"] { background: #5db4bd12; }
     .reason, .related-terms { margin: 0; color: var(--body); font-size: 14px; line-height: 1.75; }
+    .reason { white-space: pre-line; }
     .related-terms { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; }
     .related-terms div { display: flex; gap: 6px; }
     .related-terms dt { color: var(--muted); }
@@ -170,13 +171,13 @@
     <section class="intro">
       <h1>美颜术语翻译与校正</h1>
       <p class="intro-copy">嘉璐莲依据美颜工具的使用场景和术语规范，提供多语言校正、翻译和本地化推广语编写。</p>
-      <p class="intro-copy">本页可浏览 Skill 的预设结果，查看不同语言的译文和文案示例。接入模型后，可结合实际业务场景调用。</p>
+      <p class="intro-copy">本页可浏览 Skill 的预设结果，查看不同语言的用词依据和文案示例。接入模型后，可结合实际业务场景调用。</p>
       <p class="intro-credit">Skill made by heejju · 使用请联系 <a href="mailto:heejju0103@126.com">heejju0103@126.com</a></p>
     </section>
 
     <div class="preset-row" role="group" aria-label="嘉璐莲的技能类型">
       <button class="preset" data-preset="beauty-effect" aria-pressed="false" type="button">校正</button>
-      <button class="preset" data-preset="bare" aria-pressed="false" type="button">翻译</button>
+      <button class="preset" data-preset="makeup-effect" aria-pressed="false" type="button">翻译</button>
       <button class="preset" data-preset="promo" aria-pressed="false" type="button">推广语编写</button>
     </div>
 
@@ -222,11 +223,6 @@
           <div class="comparison-value" id="literalResult" dir="auto"></div>
           <p class="comparison-note" id="literalNote"></p>
           <button class="compare-action" id="compareAction" type="button" hidden>校正这条译文</button>
-          <div class="live-comparison" id="liveComparison" hidden>
-            <div class="comparison-label">Google 翻译 · 12 月 16 日实测</div>
-            <div class="comparison-value" id="liveLiteral" dir="auto"></div>
-            <button class="compare-action" id="liveAction" type="button" hidden>校正本次译文</button>
-          </div>
         </div>
         <div class="comparison-item carolyn">
           <div class="comparison-label" id="carolynLabel"></div>
@@ -260,7 +256,7 @@
         </table>
       </div>
       <h2 class="detail-heading reason-heading" id="promo-reason" tabindex="-1">翻译思路</h2>
-      <p class="reason">这组示例以自然妆感为主题，展示不同语言的推广文案。</p>
+      <p class="reason">文案围绕「自然妆感也上镜」来写。繁中直接点明「自然妝感」，韩语用「꾸안꾸」表达自然妆效，日语用「盛れる」表达拍得更好看。</p>
     </section>
   </main>
 
@@ -279,7 +275,7 @@
     "zh-hant": "自然妝感，拍出來也好看"
   }
 }
-</script>
+  </script>
   <script type="application/json" id="measuredExamples">
 [
   {
@@ -287,13 +283,13 @@
     "language": "ko",
     "google": "뷰티 특수 효과",
     "translation": "메이크업 이펙트",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "메이크업 이펙트",
       "meaning": "美颜／美容特殊效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -301,13 +297,13 @@
     "language": "en",
     "google": "Beauty special effects",
     "translation": "Makeup Effect",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "Makeup Effects",
       "meaning": "美颜／美容特殊效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -315,13 +311,13 @@
     "language": "ja",
     "google": "美容特殊効果",
     "translation": "メイクアップエフェクト",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "メイクアップエフェクト",
       "meaning": "美容特殊效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -329,13 +325,13 @@
     "language": "id",
     "google": "Efek khusus kecantikan",
     "translation": "Efek Riasan",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "Efek Riasan",
       "meaning": "美容特殊效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -343,13 +339,13 @@
     "language": "ar",
     "google": "المؤثرات الخاصة الجمال",
     "translation": "تأثير المكياج",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "تأثير المكياج",
       "meaning": "美容特殊效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -357,13 +353,13 @@
     "language": "th",
     "google": "สเปเชียลเอฟเฟ็กต์ความงาม",
     "translation": "เอฟเฟกต์เมคอัพ",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "เอฟเฟกต์เมคอัพ",
       "meaning": "美容特殊效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -371,13 +367,13 @@
     "language": "tr",
     "google": "Güzellik özel efektleri",
     "translation": "Makyaj Efekti",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "Makyaj Efekti",
       "meaning": "美容特殊效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -385,13 +381,13 @@
     "language": "vi",
     "google": "Hiệu ứng làm đẹp đặc biệt",
     "translation": "Hiệu ứng Trang điểm",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "组合「美妆」和「虚拟特效」的功能用词，再按该语言的命名顺序组织。",
     "correction": {
       "result": "Hiệu ứng Trang điểm",
       "meaning": "特殊美化效果",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把泛指美容及特殊效果的用词改为美妆功能术语。",
+      "reason": "原文泛指美容或特殊效果。直播工具里的这个功能具体指妆容类的虚拟特效。"
     }
   },
   {
@@ -399,13 +395,13 @@
     "language": "zh-hant",
     "google": "美妝特效",
     "translation": "美妝特效",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按繁体中文写法将「妆」写作「妝」，其余用字保留。",
     "correction": {
       "result": "美妝特效",
       "meaning": "美妆特效",
       "verdict": "结论：① 可用",
-      "change": "保留原文。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "保留原文",
+      "reason": "这条表述符合原意与正式功能命名，可以直接使用。"
     }
   },
   {
@@ -413,13 +409,13 @@
     "language": "ko",
     "google": "화장하지 않음",
     "translation": "누드 메이크업",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "누드 메이크업",
       "meaning": "不化妆",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "将表示「未化妆」的说法改为裸妆名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。"
     }
   },
   {
@@ -427,13 +423,13 @@
     "language": "en",
     "google": "No makeup",
     "translation": "Nude Makeup",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "Nude Makeup",
       "meaning": "没化妆",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "将表示「未化妆」的说法改为裸妆名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。"
     }
   },
   {
@@ -441,13 +437,13 @@
     "language": "ja",
     "google": "ノーメイク",
     "translation": "ヌードメイク",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "ヌードメイク",
       "meaning": "没化妆／素颜",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "将表示「未化妆」的说法改为裸妆名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。"
     }
   },
   {
@@ -455,13 +451,13 @@
     "language": "id",
     "google": "Tanpa riasan",
     "translation": "Riasan Nude",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "Riasan Natural",
       "meaning": "没有化妆",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把表示「没化妆」的描述改成表示自然妆效的名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。 这次校正采用了「自然妆容」的说法。"
     }
   },
   {
@@ -469,13 +465,13 @@
     "language": "ar",
     "google": "لا مكياج",
     "translation": "مكياج نيود",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "مكياج طبيعي",
       "meaning": "没化妆",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把表示「没化妆」的描述改成表示自然妆效的名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。 这次校正采用了「自然妆容」的说法。"
     }
   },
   {
@@ -483,13 +479,13 @@
     "language": "th",
     "google": "ไม่แต่งหน้า",
     "translation": "นู้ดเมคอัพ",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "เมคอัพธรรมชาติ",
       "meaning": "不化妆",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把表示「没化妆」的描述改成表示自然妆效的名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。 这次校正采用了「自然妆容」的说法。"
     }
   },
   {
@@ -497,13 +493,13 @@
     "language": "tr",
     "google": "Makyaj yok",
     "translation": "Nude Makyajı",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "Doğal Makyaj",
       "meaning": "没有化妆",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把表示「没化妆」的描述改成表示自然妆效的名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。 这次校正采用了「自然妆容」的说法。"
     }
   },
   {
@@ -511,13 +507,13 @@
     "language": "vi",
     "google": "Không trang điểm",
     "translation": "Trang điểm Nude",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按妆容风格命名：用当地美妆语境中的裸色或裸感用词，表达有妆但妆感轻透的效果。",
     "correction": {
       "result": "Trang điểm tự nhiên",
       "meaning": "不化妆",
       "verdict": "结论：② 不可用",
-      "change": "参见调整后表述。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "把表示「没化妆」的描述改成表示自然妆效的名称。",
+      "reason": "原文表达没有上妆。「裸妆」是一种妆效，强调上妆后仍接近素颜的自然效果。 这次校正采用了「自然妆容」的说法。"
     }
   },
   {
@@ -525,17 +521,17 @@
     "language": "zh-hant",
     "google": "裸妝",
     "translation": "裸妝",
-    "reason": "本示例展示美颜场景中所选的译名。",
+    "reason": "按繁体中文写法将「妆」写作「妝」，其余用字保留。",
     "correction": {
       "result": "裸妝",
       "meaning": "裸妆",
       "verdict": "结论：① 可用",
-      "change": "保留原文。",
-      "reason": "结合本示例的中文原意，展示调整后的表述。"
+      "change": "保留原文",
+      "reason": "这条表述符合原意与正式功能命名，可以直接使用。"
     }
   }
 ]
-</script>
+  </script>
   <script>
     const languages = [
       { id: 'zh', label: '中文', native: '中文' },
@@ -560,11 +556,16 @@
         literalLabel: '韩语字面释义（示意）',
         literalNote: '保留原词的一般含义。',
         context: '韩语校正',
+        followup: '待确认：这里指的是「美颜特效」还是「美妆特效」？',
+        reason: `1. 「美妆」= 메이크업（韩语美妆行业通用词，同「局部美妆/포인트 메이크업」「风格美妆/스타일 메이크업」的既有体系一致），不用 뷰티 这种泛化表达。
+2. 「特效」= 이펙트（沿用 YY 韩语全局规则：효과→이펙트，直播特效语境下当地统一用 이펙트 而非 효과）。
 
-        reason: '本示例展示美颜场景下的译文与中文含义。',
+「뷰티 효과」作人像美颜模块的“美颜特效”语境时，校正为 뷰티 이펙트（美颜特效 / Beauty Effects）。
+
+依据：beauty effects（美颜特效）统一韩译为 뷰티 이펙트，如「여기서 뷰티 이펙트 설정을 더 빠르게 찾을 수 있습니다」「뷰티 이펙트 빠르게 찾기」。韩语中 이펙트 指直播画面虚拟视觉特效，효과 则偏实体产品的“功效/效果”，故特效语境选 이펙트，与体系内 분위기 이펙트（氛围特效）、렌즈 이펙트（镜头特效）等命名一致。`,
         correction: {
           verdict: '结论：② 不可用',
-          change: '参见调整后表述。'
+          change: '효과 → 이펙트（直播特效语境）'
         }
       },
       'makeup-effect': {
@@ -572,25 +573,43 @@
         from: 'zh',
         to: 'ko',
         result: '메이크업 이펙트',
-        literal: '뷰티 효과',
+        literal: '뷰티 특수 효과',
         literalLabel: 'Google 翻译',
-        literalNote: '来自中译韩示例截图',
+        literalNote: '输入中文「美妆特效」→ 뷰티 특수 효과',
         correctionExample: 'beauty-effect',
-        context: '美妆术语示例',
-        reason: '本示例展示美颜场景下的译文与中文含义。',
-        comparisonNote: '美妆特效示例译名。',
+        context: '已确认的分类名称',
+        reason: `1. 「美妆」= 메이크업（韩语美妆行业通用词，同「局部美妆/포인트 메이크업」「风格美妆/스타일 메이크업」的既有体系一致），不用 뷰티 这种泛化表达。
+2. 「特效」= 이펙트（沿用 YY 韩语全局规则：효과→이펙트，直播特效语境下当地统一用 이펙트 而非 효과）。
+3. 这是 YY 已确认的 16 类分类表中第 16 项，属于主营业务既定表述，直接沿用即可，无需重新定义。
+
+所以这个命名的最终方案是：메이크업 이펙트（Makeup Effect）。
+
+需要我把对应的中/英/韩/日四语一起整理成一条对照给你吗？`,
+        comparisonNote: '沿用「美妆特效」的分类名称。',
         otherLanguages: { en: 'Makeup Effect', ja: 'メイクアップエフェクト' }
+      },
+      effect: {
+        input: '特效', from: 'zh', to: 'ko', result: '이펙트', literal: '특수 효과',
+        literalLabel: '字面译法（示意）',
+        context: '直播画面特效',
+        reason: '「특수 효과」字面指“特殊效果”。在韩语直播和虚拟素材界面里，Carolyn 用「이펙트」指主播可以加到画面上的特效。'
       },
       bare: {
         input: '裸妆', from: 'zh', to: 'ko', result: '누드 메이크업',
-        literal: '자연스러운 메이크업',
+        literal: '화장하지 않음',
         literalLabel: 'Google 翻译',
-        literalNote: '来自中译韩示例截图',
+        literalNote: '输入中文「裸妆」→ 화장하지 않음',
         correctionExample: 'bare-correction',
         context: '正式美妆命名',
-        reason: '本示例展示美颜场景下的译文与中文含义。',
+        reason: '「裸妆」强调像没化妆一样的精致自然妆效。正式功能命名用「누드 메이크업」，对应英文 Nude Makeup。社媒推广可按语境使用「꾸안꾸」，这是另一种传播表达。',
         comparisonNote: '适用于官方功能命名和产品文档。',
         otherLanguages: { en: 'Nude Makeup', ja: 'ヌードメイク' }
+      },
+      'bare-to-chinese': {
+        input: '누드 메이크업', from: 'ko', to: 'zh', result: '裸妆',
+        literal: '누드 메이크업', literalLabel: '韩语原文', literalLang: 'ko',
+        context: '韩译中 · 妆容术语',
+        reason: '「누드 메이크업」是美妆语境中的妆容名称，强调上妆后的裸感，中文对应「裸妆」。'
       },
       'bare-correction': {
         input: '자연스러운 메이크업', from: 'ko', to: 'zh', result: '裸妆',
@@ -598,11 +617,11 @@
         literal: '自然的妆容',
         literalLabel: '原文的中文释义',
         context: '韩语校正',
-        reason: '本示例展示美颜场景下的译文与中文含义。',
-
+        reason: '「자연스러운 메이크업」语法正确，指妆感自然、不浓重。如果原意是「裸妆」，专业命名应使用「누드 메이크업」，强调像没化妆一样的裸感。',
+        followup: '如果原意是「自然妆容」，可保留「자연스러운 메이크업」，也可用「내추럴 메이크업」。',
         correction: {
           verdict: '结论：② 需区分',
-          change: '参见调整后表述。'
+          change: '若原意是「裸妆」，改用「누드 메이크업」。'
         }
       }
     };
@@ -616,15 +635,11 @@
       const { group, language, google, translation, reason, correction } = row;
       const primary = demos[group];
       const correctionId = correction ? group + '-checked-' + language : '';
-      if (language === 'ko') {
-        primary.liveComparison = { google, correctionId };
-      } else {
+      if (language !== 'ko') {
         demos[group + '-' + language] = {
           input: primary.input, from: 'zh', to: language, group,
           result: translation, literal: google, reason,
-          literalNote: chineseLanguages.has(language)
-            ? 'Google 的繁体中文结果 · 12 月 16 日实测'
-            : '12 月 16 日实测',
+          literalNote: '输入中文「' + primary.input + '」→ ' + google,
           correctionExample: correctionId,
           comparisonNote: correction && correction.result !== translation
             ? '另一次校正给出「' + correction.result + '」。'
@@ -684,8 +699,6 @@
     const correctionDetails = document.getElementById('correctionDetails');
     const relatedTerms = document.getElementById('relatedTerms');
     const compareAction = document.getElementById('compareAction');
-    const liveComparison = document.getElementById('liveComparison');
-    const liveAction = document.getElementById('liveAction');
     const runButton = document.getElementById('runButton');
     const runNote = document.getElementById('runNote');
     const presets = [...document.querySelectorAll('.preset')];
@@ -707,7 +720,7 @@
       currentDemo = demo;
       const isPromo = demo?.group === 'promo';
       const isCorrection = Boolean(demo?.correction);
-      const presetId = isPromo ? 'promo' : isCorrection ? 'beauty-effect' : demo ? 'bare' : '';
+      const presetId = isPromo ? 'promo' : isCorrection ? 'beauty-effect' : demo ? 'makeup-effect' : '';
       for (const preset of presets) {
         const active = preset.dataset.preset === presetId;
         preset.classList.toggle('active', active);
@@ -758,13 +771,6 @@
       if (demo.correctionExample) {
         compareAction.textContent = chineseLanguages.has(demo.to) ? '校对这条译文' : '校正这条译文';
       }
-      liveComparison.hidden = !demo.liveComparison;
-      if (demo.liveComparison) {
-        const liveLiteral = document.getElementById('liveLiteral');
-        liveLiteral.lang = demo.to;
-        liveLiteral.textContent = demo.liveComparison.google;
-        liveAction.hidden = !demo.liveComparison.correctionId;
-      }
       document.getElementById('carolynLabel').textContent = demo.correction ? 'Carolyn 校正结果' : 'Carolyn 译法';
       document.getElementById('carolynResult').textContent = demo.corrected || demo.result;
       document.getElementById('carolynResult').lang = demo.corrected ? demo.from : demo.to;
@@ -809,11 +815,6 @@
     compareAction.addEventListener('click', () => {
       if (!currentDemo?.correctionExample) return;
       showExample(demos[currentDemo.correctionExample]);
-      sourceText.focus();
-    });
-    liveAction.addEventListener('click', () => {
-      if (!currentDemo?.liveComparison?.correctionId) return;
-      showExample(demos[currentDemo.liveComparison.correctionId]);
       sourceText.focus();
     });
     document.getElementById('clearButton').addEventListener('click', () => {
