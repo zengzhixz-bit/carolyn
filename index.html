@@ -687,6 +687,17 @@
     const targetLanguage = document.getElementById('targetLanguage');
     const sourceText = document.getElementById('sourceText');
     const outputText = document.getElementById('outputText');
+    const correctionDefaultByLanguage = {
+      ko: 'beauty-effect',
+      en: 'makeup-effect-checked-en',
+      ja: 'makeup-effect-checked-ja',
+      id: 'makeup-effect-checked-id',
+      ar: 'makeup-effect-checked-ar',
+      th: 'makeup-effect-checked-th',
+      tr: 'makeup-effect-checked-tr',
+      vi: 'makeup-effect-checked-vi',
+      'zh-hant': 'makeup-effect-checked-zh-hant'
+    };
     const resultCard = document.getElementById('resultCard');
     const promoCard = document.getElementById('promoCard');
     const resultLabel = document.getElementById('resultLabel');
@@ -708,8 +719,18 @@
         select.add(new Option(label, id));
         select.options[select.options.length - 1].title = native;
       }
-      select.addEventListener('change', runDemo);
     }
+    sourceLanguage.addEventListener('change', () => {
+      if (currentDemo?.correction) {
+        const example = demos[correctionDefaultByLanguage[sourceLanguage.value]];
+        if (example) {
+          targetLanguage.value = 'zh';
+          sourceText.value = example.input;
+        }
+      }
+      runDemo();
+    });
+    targetLanguage.addEventListener('change', runDemo);
     function runDemo() {
       const input = sourceText.value.trim();
       const demo = Object.values(demos).find(demo =>
