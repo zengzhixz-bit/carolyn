@@ -222,7 +222,6 @@
           <div class="comparison-label" id="literalLabel"></div>
           <div class="comparison-value" id="literalResult" dir="auto"></div>
           <p class="comparison-note" id="literalNote"></p>
-          <button class="compare-action" id="compareAction" type="button" hidden>校正这条译文</button>
         </div>
         <div class="comparison-item carolyn">
           <div class="comparison-label" id="carolynLabel"></div>
@@ -698,7 +697,6 @@
     const outputSecondary = document.getElementById('outputSecondary');
     const correctionDetails = document.getElementById('correctionDetails');
     const relatedTerms = document.getElementById('relatedTerms');
-    const compareAction = document.getElementById('compareAction');
     const runButton = document.getElementById('runButton');
     const runNote = document.getElementById('runNote');
     const presets = [...document.querySelectorAll('.preset')];
@@ -767,10 +765,6 @@
       document.getElementById('literalLabel').textContent = demo.literalLabel || 'Google 翻译';
       document.getElementById('literalResult').textContent = demo.literal || '待补';
       document.getElementById('literalNote').textContent = demo.literalNote || '';
-      compareAction.hidden = !demo.correctionExample;
-      if (demo.correctionExample) {
-        compareAction.textContent = chineseLanguages.has(demo.to) ? '校对这条译文' : '校正这条译文';
-      }
       document.getElementById('carolynLabel').textContent = demo.correction ? 'Carolyn 校正结果' : 'Carolyn 译法';
       document.getElementById('carolynResult').textContent = demo.corrected || demo.result;
       document.getElementById('carolynResult').lang = demo.corrected ? demo.from : demo.to;
@@ -812,11 +806,6 @@
     }
     sourceText.addEventListener('input', runDemo);
     runButton.addEventListener('click', runDemo);
-    compareAction.addEventListener('click', () => {
-      if (!currentDemo?.correctionExample) return;
-      showExample(demos[currentDemo.correctionExample]);
-      sourceText.focus();
-    });
     document.getElementById('clearButton').addEventListener('click', () => {
       sourceText.value = '';
       runDemo();
