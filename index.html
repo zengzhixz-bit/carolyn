@@ -551,9 +551,9 @@
         to: 'zh',
         result: '美颜特效',
         corrected: '뷰티 이펙트',
-        literal: '美颜／美妆效果',
-        literalLabel: '韩语字面释义（示意）',
-        literalNote: '保留原词的一般含义。',
+        literal: '뷰티 특수 효과',
+        literalLabel: 'Google 翻译',
+        literalNote: '输入中文「美妆特效」→ 뷰티 특수 효과',
         context: '韩语校正',
         followup: '待确认：这里指的是「美颜特效」还是「美妆特效」？',
         reason: `1. 「美妆」= 메이크업（韩语美妆行业通用词，同「局部美妆/포인트 메이크업」「风格美妆/스타일 메이크업」的既有体系一致），不用 뷰티 这种泛化表达。
@@ -652,9 +652,9 @@
         demos[correctionId] = {
           input: google, from: language, to: 'zh',
           group: group === 'bare' ? 'bare-correction' : 'beauty-effect',
-          result: primary.input, corrected: correction.result, literal: correction.meaning,
-          literalLabel: '原文的中文释义',
-          literalNote: 'Google 翻译「' + primary.input + '」的结果',
+          result: primary.input, corrected: correction.result, literal: google,
+          literalLabel: 'Google 翻译',
+          literalNote: '输入中文「' + primary.input + '」→ ' + google,
           context: languageLabel(language) + action,
           reason: correction.reason,
           correction: { verdict: correction.verdict, change: correction.change }
