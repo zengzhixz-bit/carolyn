@@ -551,7 +551,7 @@
         to: 'zh',
         result: '美颜特效',
         corrected: '뷰티 이펙트',
-        literal: '뷰티 특수 효과',
+        literal: '뷰티 특수 효과', literalLang: 'ko',
         literalLabel: 'Google 翻译',
         literalNote: '输入中文「美妆特效」→ 뷰티 특수 효과',
         context: '韩语校正',
@@ -564,7 +564,8 @@
 依据：beauty effects（美颜特效）统一韩译为 뷰티 이펙트，如「여기서 뷰티 이펙트 설정을 더 빠르게 찾을 수 있습니다」「뷰티 이펙트 빠르게 찾기」。韩语中 이펙트 指直播画面虚拟视觉特效，효과 则偏实体产品的“功效/效果”，故特效语境选 이펙트，与体系内 분위기 이펙트（氛围特效）、렌즈 이펙트（镜头特效）等命名一致。`,
         correction: {
           verdict: '结论：② 不可用',
-          change: '효과 → 이펙트（直播特效语境）'
+          change: '효과 → 이펙트（直播特效语境）',
+          originalMeaning: '美颜／美妆效果'
         }
       },
       'makeup-effect': {
@@ -613,14 +614,16 @@
       'bare-correction': {
         input: '자연스러운 메이크업', from: 'ko', to: 'zh', result: '裸妆',
         corrected: '누드 메이크업',
-        literal: '自然的妆容',
-        literalLabel: '原文的中文释义',
+        literal: '화장하지 않음', literalLang: 'ko',
+        literalLabel: 'Google 翻译',
+        literalNote: '输入中文「裸妆」→ 화장하지 않음',
         context: '韩语校正',
         reason: '「자연스러운 메이크업」语法正确，指妆感自然、不浓重。如果原意是「裸妆」，专业命名应使用「누드 메이크업」，强调像没化妆一样的裸感。',
         followup: '如果原意是「自然妆容」，可保留「자연스러운 메이크업」，也可用「내추럴 메이크업」。',
         correction: {
           verdict: '结论：② 需区分',
-          change: '若原意是「裸妆」，改用「누드 메이크업」。'
+          change: '若原意是「裸妆」，改用「누드 메이크업」。',
+          originalMeaning: '自然的妆容'
         }
       }
     };
@@ -652,12 +655,12 @@
         demos[correctionId] = {
           input: google, from: language, to: 'zh',
           group: group === 'bare' ? 'bare-correction' : 'beauty-effect',
-          result: primary.input, corrected: correction.result, literal: google,
+          result: primary.input, corrected: correction.result, literal: google, literalLang: language,
           literalLabel: 'Google 翻译',
           literalNote: '输入中文「' + primary.input + '」→ ' + google,
           context: languageLabel(language) + action,
           reason: correction.reason,
-          correction: { verdict: correction.verdict, change: correction.change }
+          correction: { verdict: correction.verdict, change: correction.change, originalMeaning: correction.meaning }
         };
       }
     }
@@ -801,7 +804,7 @@
         const originalTerm = document.getElementById('originalTerm');
         originalTerm.textContent = demo.input;
         originalTerm.lang = demo.from;
-        document.getElementById('originalMeaning').textContent = demo.literal;
+        document.getElementById('originalMeaning').textContent = demo.correction.originalMeaning;
         document.getElementById('correctionChange').textContent = demo.correction.change;
         const correctedTerm = document.getElementById('correctedTerm');
         correctedTerm.textContent = demo.corrected;
